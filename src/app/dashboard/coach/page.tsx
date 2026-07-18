@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Send, Bot, User } from "lucide-react";
 import { askAICoach } from "@/app/actions/gemini";
-import DOMPurify from "isomorphic-dompurify";
 
 export default function AICoachPage() {
   const [messages, setMessages] = useState([
@@ -70,10 +69,9 @@ export default function AICoachPage() {
               <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${msg.role === "user" ? "bg-secondary text-secondary-foreground" : "bg-primary text-primary-foreground"}`}>
                 {msg.role === "user" ? <User className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
               </div>
-              <div 
-                className={`p-4 rounded-2xl ${msg.role === "user" ? "bg-primary text-primary-foreground rounded-tr-sm" : "bg-muted text-foreground rounded-tl-sm whitespace-pre-wrap"}`}
-                dangerouslySetInnerHTML={{ __html: msg.role === "user" ? msg.content : DOMPurify.sanitize(msg.content) }}
-              />
+              <div className={`p-4 rounded-2xl ${msg.role === "user" ? "bg-primary text-primary-foreground rounded-tr-sm" : "bg-muted text-foreground rounded-tl-sm whitespace-pre-wrap"}`}>
+                {msg.content}
+              </div>
             </div>
           ))}
           {isLoading && (
